@@ -23,7 +23,7 @@
     "minimum-stability": "dev",
     "require": {
         "php": ">=8.0",
-        "composer/installers": "~1.0",
+        "composer/installers": "^1.12 || ^2.4",
         "twig/cssinliner-extra": "^3.3",
         "twig/cache-extra": "^3",
         "twig/html-extra": "^3.4",
