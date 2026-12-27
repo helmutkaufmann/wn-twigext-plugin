@@ -31,7 +31,6 @@ function telegramGetChats($bot, $title = null)
     $ch = curl_init("https://api.telegram.org/bot$bot/getUpdates");
     curl_setopt($ch, CURLOPT_HEADER, false);               // Exclude headers in the output
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);           // Return the transfer as a string
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);       // Disable SSL peer verification (not recommended for production)
     $result = curl_exec($ch);                              // Execute the cURL session
     curl_close($ch);                                        // Close the cURL session
     $result = json_decode($result, true);                  // Decode the JSON response into an associative array
@@ -199,7 +198,6 @@ $functions += [
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);           // Return the transfer as a string
         curl_setopt($ch, CURLOPT_POST, 1);                     // Use POST method
         curl_setopt($ch, CURLOPT_POSTFIELDS, ($params));       // Set the POST fields
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);       // Disable SSL peer verification (not recommended for production)
         $result = curl_exec($ch);                              // Execute the cURL session
         curl_close($ch);                                        // Close the cURL session
 
@@ -254,7 +252,6 @@ $functions += [
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);           // Return the transfer as a string
         curl_setopt($ch, CURLOPT_POST, 1);                     // Use POST method
         curl_setopt($ch, CURLOPT_POSTFIELDS, ($params));       // Set the POST fields
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);       // Disable SSL peer verification (not recommended for production)
         $result = curl_exec($ch);                              // Execute the cURL session
         curl_close($ch);                                        // Close the cURL session
 
@@ -292,7 +289,6 @@ $functions += [
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);           // Return the transfer as a string
         curl_setopt($ch, CURLOPT_POST, 1);                     // Use POST method
         // curl_setopt($ch, CURLOPT_POSTFIELDS, ($params));     // No POST fields required
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);       // Disable SSL peer verification (not recommended for production)
         $result = curl_exec($ch);                              // Execute the cURL session
         curl_close($ch);                                        // Close the cURL session
 
