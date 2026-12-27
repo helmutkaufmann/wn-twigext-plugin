@@ -37,7 +37,7 @@ function telegramGetChats($bot, $title = null)
     $result = json_decode($result, true);                  // Decode the JSON response into an associative array
 
     $chats = array();                                       // Initialize an array to store chat IDs and titles
-    foreach ($result["result"] as $key => $ritem) {
+    foreach ($result["result"] ?? [] as $key => $ritem) {
         // Check if the update contains a message and a chat object
         if (array_key_exists("message", $ritem) && array_key_exists("chat", $ritem["message"])) {
             // Map chat ID to chat title
