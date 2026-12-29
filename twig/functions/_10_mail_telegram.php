@@ -186,7 +186,11 @@ $functions += [
         $response = unserialize($IPaddress); // Unserialize the cached IP address data
 
         // Append location information to the base text
-        $text = ($text . "\nFrom  " . $response["city"] . ", " . $response["country"]);
+        // Local and private addresses have no location
+        $place = implode(", ", array_filter([$response["city"] ?? null, $response["country"] ?? null]));
+        if ($place) {
+            $text .= "\nFrom  " . $place;
+        }
 
         // Construct the Telegram API URL using the bot token
         $website = "https://api.telegram.org/bot" . $bot;
